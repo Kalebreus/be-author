@@ -72,7 +72,7 @@ const header=document.querySelector('header')
 const items=[...header.querySelectorAll('nav a,.themes button')].map(el=>[el,el.textContent])
 function localize(){
  document.documentElement.lang=picker.value=languages[lang]
- document.title='Roteiro! • '+t('Estúdio de escrita')
+ document.title='Be Author • '+t('Estúdio de escrita')
  picker.setAttribute('aria-label',t('Idioma'))
  header.querySelector('.themes').setAttribute('aria-label',t('Tema'))
  items.forEach(([el,key])=>el.textContent=t(key))

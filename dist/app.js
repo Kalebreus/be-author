@@ -23,7 +23,7 @@ function change(field,v){if(field==='title')p.title=v;else p.answers[step]=v;sav
 function download(){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([[p.title||t('Sem título'),formats[p.type][0],...p.answers.map((s,i)=>labels[i]+'\n'+s)].join('\n\n')],{type:'text/plain;charset=utf-8'}))
- a.download=(p.title||'Roteiro')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ a.download=(p.title||'Be Author')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function removeDraft(key){
  if(!confirm(t('Excluir este roteiro deste navegador?')))return
