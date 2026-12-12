@@ -73,6 +73,8 @@ const items=[...header.querySelectorAll('nav a,.themes button')].map(el=>[el,el.
 function localize(){
  document.documentElement.lang=picker.value=languages[lang]
  document.title='Be Author • '+t('Estúdio de escrita')
+ const options=[['Português','Inglês','Japonês'],['Portuguese','English','Japanese'],['ポルトガル語','英語','日本語']][lang]
+ Array.from(picker.options).forEach((opt,i)=>opt.textContent=options[i])
  picker.setAttribute('aria-label',t('Idioma'))
  header.querySelector('.themes').setAttribute('aria-label',t('Tema'))
  items.forEach(([el,key])=>el.textContent=t(key))
@@ -80,6 +82,7 @@ function localize(){
  formats=lang?translated[lang].map(([name,desc,...rest],i)=>[name,desc,original[i][2],...rest]):original
 }
 picker.onchange=()=>{
+ if(!languages.includes(picker.value))return
  lang=languages.indexOf(picker.value)
  try{localStorage.language=picker.value}catch{}
  localize()
